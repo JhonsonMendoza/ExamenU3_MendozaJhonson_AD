@@ -1,0 +1,184 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>Sistema Estoy Ocupado/Disponible</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #f6f8fb, #e0e7ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    h2 {
+      margin-bottom: 24px;
+      color: #111;
+    }
+
+    #auth-area {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .btn-login {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background: white;
+      color: #444;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-login:hover {
+      background: #1a73e8;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-login img {
+      height: 20px;
+      width: 20px;
+    }
+
+    #main {
+      display: none;
+      text-align: left;
+    }
+
+    .users {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px;
+      border-radius: 8px;
+      background: #f5f7ff;
+      border: 1px solid #e0e7ff;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #dbeafe;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #1e40af;
+    }
+
+    .status {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status.disponible {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .status.ocupado {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    #toggle-btn {
+      background: #1a73e8;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    #toggle-btn:hover {
+      background: #155ab6;
+    }
+
+    #logout-btn {
+      background: #777;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    #logout-btn:hover {
+      background: #555;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <header style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+      <h2 style="margin:0;">Sistema: Estoy Ocupado / Disponible</h2>
+      <div id="auth-area" class="row" style="display:flex; gap:12px; align-items:center;">
+        <a id="login-link" class="btn-login" href="/auth/google">Iniciar con Google</a>
+        <button id="logout-btn" class="btn-logout" style="display:none">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <section id="main">
+      <div style="display:flex; align-items:center; justify-content:space-between">
+        <div id="me-info">Cargando perfil...</div>
+        <div>
+          <button id="toggle-btn">Cambiar estado</button>
+        </div>
+      </div>
+
+      <h3 style="margin-top:16px">Usuarios conectados</h3>
+      <div id="users" class="users"></div>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+
+</html>
